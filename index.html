@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צירה מטיילת ברומא | 13-16/12</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e4d6b;
+            --warm-brown: #6f4e37;
+            --accent-gold: #c59b27;
+            --light-gold: #fdf9ed;
+            --light-blue: #f0f5f8;
+            --light-brown: #f7f3f0;
+            --bg-gray: #f4f5f7;
+            --text-dark: #2c3e50;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            padding: 15px 10px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px 5px;
+        }
+
+        .logo {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 4px 12px rgba(30, 77, 107, 0.15);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            background-color: transparent;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--warm-brown);
+            background-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .quick-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .quick-link-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-blue { background-color: var(--primary-blue); }
+        .btn-brown { background-color: var(--warm-brown); }
+        .btn-gold { background-color: var(--accent-gold); color: #fff; }
+
+        /* General Info Card */
+        .general-info-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid var(--accent-gold);
+        }
+
+        .general-info-title {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .info-badge {
+            background: var(--bg-gray);
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .info-badge i {
+            color: var(--warm-brown);
+            width: 16px;
+            text-align: center;
+        }
+
+        .synagogue-note {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0e0e0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Day Cards */
+        .day-card {
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .day-card.theme-blue { border-top: 6px solid var(--primary-blue); }
+        .day-card.theme-brown { border-top: 6px solid var(--warm-brown); }
+        .day-card.theme-gold { border-top: 6px solid var(--accent-gold); }
+
+        .day-header {
+            padding: 14px 18px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .day-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-blue .day-title { color: var(--primary-blue); }
+        .theme-brown .day-title { color: var(--warm-brown); }
+        .theme-gold .day-title { color: var(--accent-gold); }
+
+        .day-body {
+            padding: 12px 14px 16px;
+        }
+
+        /* Smart Accordions (<details>) */
+        details {
+            background: var(--bg-gray);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: background-color 0.2s;
+        }
+
+        details:last-child {
+            margin-bottom: 0;
+        }
+
+        details[open] {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        summary {
+            list-style: none;
+            padding: 12px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .summary-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .time-badge {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .theme-brown .time-badge { background: var(--warm-brown); }
+        .theme-gold .time-badge { background: var(--accent-gold); }
+
+        .chevron-icon {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: transform 0.25s ease;
+            margin-right: 8px;
+        }
+
+        details[open] summary .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .details-content {
+            padding: 10px 14px 14px;
+            border-top: 1px solid #f0f0f0;
+            background-color: var(--white);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row i {
+            color: var(--warm-brown);
+            width: 18px;
+            text-align: center;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .theme-blue .info-row i { color: var(--primary-blue); }
+        .theme-gold .info-row i { color: var(--accent-gold); }
+
+        /* Highlighted Navigation & Action Links */
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(30, 77, 107, 0.2);
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .nav-link.whatsapp {
+            background-color: #eafaf1;
+            color: #1e8449;
+            border-color: rgba(30, 132, 73, 0.25);
+        }
+
+        .nav-link.whatsapp:hover {
+            background-color: #1e8449;
+            color: var(--white);
+        }
+
+        .nav-link.gold-link {
+            background-color: var(--light-gold);
+            color: #8a6912;
+            border-color: rgba(197, 155, 39, 0.35);
+        }
+
+        .nav-link.gold-link:hover {
+            background-color: var(--accent-gold);
+            color: var(--white);
+        }
+
+        /* Cost Summary Table */
+        .cost-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid var(--primary-blue);
+        }
+
+        .cost-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 700;
+            padding: 10px 8px;
+            text-align: right;
+        }
+
+        th:first-child { border-radius: 0 8px 0 0; }
+        th:last-child { border-radius: 8px 0 0 0; }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafafa;
+        }
+
+        tr.total-row td {
+            background-color: var(--light-gold);
+            font-weight: 800;
+            color: var(--warm-brown);
+            border-top: 2px solid var(--accent-gold);
+            border-bottom: none;
+        }
+
+        .note-small {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 16px 10px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 10px;
+        }
+
+        .footer-main {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-sub {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <img src="1.jpg" alt="Logo" class="logo">
+        <h1>צירה מטיילת ברומא</h1>
+        <div class="subtitle">13-16/12</div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <a href="https://maps.app.goo.gl/bk1Ss7XE8XMUNgqs9" target="_blank" class="quick-link-btn btn-blue">
+                <i class="fas fa-hotel"></i> מקום הלינה
+            </a>
+            <a href="https://www.accuweather.com/en/it/rome/213490/weather-forecast/213490" target="_blank" class="quick-link-btn btn-gold">
+                <i class="fas fa-cloud-sun"></i> תחזית רומא
+            </a>
+            <a href="https://maps.app.goo.gl/mp5E5uZtMcbos4867" target="_blank" class="quick-link-btn btn-brown">
+                <i class="fas fa-synagogue"></i> בית הכנסת הגדול
+            </a>
+        </div>
+    </header>
+
+    <!-- General Trip Info -->
+    <div class="general-info-card">
+        <div class="general-info-title">
+            <i class="fas fa-circle-info"></i> מידע שימושי לטיול
+        </div>
+        <div class="info-grid">
+            <div class="info-badge">
+                <i class="fas fa-euro-sign"></i>
+                <span>1 יורו = 3.55 ש"ח</span>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-sun"></i>
+                <span>שקיעה: ~16:40</span>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-taxi"></i>
+                <span>מוניות: IT Taxi | Free now</span>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-bus"></i>
+                <span>חופשי יומי: 8.5€ בנייד</span>
+            </div>
+        </div>
+        <div class="synagogue-note">
+            <i class="fas fa-passport" style="color: var(--primary-blue);"></i>
+            <span><strong>בית הכנסת הגדול:</strong> שחרית ב-7:45 (חובה להביא דרכון!)</span>
+        </div>
+    </div>
+
+    <!-- Day 1: Sunday 13/12 -->
+    <div class="day-card theme-blue">
+        <div class="day-header">
+            <div class="day-title">
+                <i class="fas fa-plane-arrival"></i> יום ראשון 13/12 - נחיתה והיכרות העיר
+            </div>
+        </div>
+        <div class="day-body">
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">08:00 - 14:00</span>
+                        <span>הגעה לשדה והמראה לרומא</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span><strong>08:00:</strong> הגעה לשדה התעופה (יש לוודא מראש טרמינל המראה).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-plane-departure"></i>
+                        <span><strong>11:00:</strong> המראה לרומא.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-plane-arrival"></i>
+                        <span><strong>14:00:</strong> נחיתה ברומא.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">15:00</span>
+                        <span>יציאה מהשדה והגעה לעיר</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-taxi"></i>
+                        <span><strong>מונית:</strong> נסיעה ישירה למקום הלינה בעלות קבועה של 55 יורו למרכז העיר.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-train"></i>
+                        <span><strong>תחבורה ציבורית:</strong> כ-10 יורו לאדם (שילוב רכבת + אוטובוס).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-shuttle-van"></i>
+                        <span><strong>שאטל:</strong> בעלות 20 יורו לאדם – <a href="https://www.romio.co.il/shuttles/%d7%94%d7%a9%d7%90%d7%98%d7%9c-%d7%94%d7%9e%d7%a9%d7%aa%d7%9c%d7%9d-%d7%91%d7%a8%d7%95%d7%9e%d7%90-%d7%9e%d7%a9%d7%93%d7%94-%d7%94%d7%aa%d7%a2%d7%95%d7%a4%d7%94-%d7%a2%d7%93-%d7%9c%d7%9e%d7%9c%d7%95/" target="_blank" class="nav-link">להזמנת שאטל לחצי כאן</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">16:30 - 17:30</span>
+                        <span>הגעה לדירה ומנוחה</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-bed"></i>
+                        <span>התמקמות בדירה, מנוחה והתארגנות לקראת הערב.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/bk1Ss7XE8XMUNgqs9" target="_blank" class="nav-link">ניווט למקום הלינה</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">18:30 - 20:30</span>
+                        <span>פסטיבל אורות בגן הבוטני</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-walking"></i>
+                        <span>הליכה רגלית של כ-20 דקות מהמלון לגן הבוטני דרך נהר הטיבר.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-sparkles"></i>
+                        <span>פסטיבל אורות יפהפה ומרהיב בגן הבוטני של רומא.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 17:00-23:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>עלות כניסה: 20.7 יורו בהזמנה מראש (23 יורו ברכישה במקום).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-globe"></i>
+                        <span><a href="https://www.vivaticket.com/it/ticket/christmas-garden/320189" target="_blank" class="nav-link gold-link">אתר לרכישת כרטיסים מראש</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/GDnGmca1p3PN8TjH7" target="_blank" class="nav-link">ניווט לגן הבוטני</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">20:30 - 21:30</span>
+                        <span>ארוחת ערב ולילה טוב</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-utensils"></i>
+                        <span>ארוחת ערב באחת המסעדות הכשרות באזור (פירוט מלא מטה) ולילה טוב!</span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Day 2: Monday 14/12 -->
+    <div class="day-card theme-brown">
+        <div class="day-header">
+            <div class="day-title">
+                <i class="fas fa-landmark"></i> יום שני 14/12 - יום סיורים
+            </div>
+        </div>
+        <div class="day-body">
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">08:30</span>
+                        <span>ארוחת בוקר</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-coffee"></i>
+                        <span>ארוחת בוקר והתארגנות ליציאה לסיור.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">10:00 - 13:00</span>
+                        <span>סיור סמטאות בלב רומא</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-route"></i>
+                        <span>סיור להכרת העיר בכל המקומות המרכזיים עם הסבר היסטורי עשיר.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>עלות: 49 יורו.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-pin"></i>
+                        <span><a href="https://maps.app.goo.gl/dL9LRRmEbZkgmqnM6" target="_blank" class="nav-link">נקודת התחלה לסיור</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>לשאלות או בירורים לפני הסיור: <a href="https://wa.me/972528018872" target="_blank" class="nav-link whatsapp">רומיו סיורים בוואטסאפ</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">13:30 - 16:00</span>
+                        <span>הפורום הרומי והקולוסיאום</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-bus"></i>
+                        <span>מסיום הסיור יש לקחת תח"צ עד לפורום הרומי (המרכז העתיק של רומא), כ-25 דקות נסיעה.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 09:00-16:30.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>עלות כניסה משולבת קולוסיאום + הפורום הרומי: 18 יורו (חובה להזמין מראש ולהקפיד על השעה המוזמנת – מומלץ להזמין לשעה 15:00).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-globe"></i>
+                        <span><a href="https://ticketing.colosseo.it/en/eventi/24h-colosseo-foro-romano-palatino/?t=2026-12-14T14%3A00%3A00Z" target="_blank" class="nav-link gold-link">אתר רכישת כרטיסים</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>כניסה לפורום הרומי: <a href="https://maps.app.goo.gl/QPENW8UunjNEezCy9" target="_blank" class="nav-link">מיקום במפה</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-archway"></i>
+                        <span>הליכה בין עתיקות רומא וירידה לשער טיטוס: <a href="https://maps.app.goo.gl/QspQ7FLWbAkLJjDaA" target="_blank" class="nav-link">מיקום שער טיטוס</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-monument"></i>
+                        <span><strong>15:00:</strong> כניסה לקולוסיאום: <a href="https://maps.app.goo.gl/17QDgFxxN45Xc5av9" target="_blank" class="nav-link">מיקום הכניסה</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-walking"></i>
+                        <span>חזרה למלון: כ-15 דקות בתח"צ או כ-20 דקות ברגל.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">16:30 - 17:00</span>
+                        <span>הפוגת מנוחה במלון (אופציונלי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-couch"></i>
+                        <span>התרעננות קצרה במלון לפני הסיור הקולינרי.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">17:00 - 20:00</span>
+                        <span>סיור קולינרי כשר</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-utensils"></i>
+                        <span>סיור טעימות כשר באזור היהודי של רומא עם מבחר טעימות מהמטבח הרומי.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>עלות: 84 יורו.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-pin"></i>
+                        <span>נקודת מפגש: הסיור מתחיל סמוך למלון.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>לשאלות או בירורים לפני הסיור: <a href="https://wa.me/393274996520" target="_blank" class="nav-link whatsapp">נופר מנאמן בוואטסאפ</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">20:30 - 22:00</span>
+                        <span>סיור ברומא הלילית (אופציונלי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-moon"></i>
+                        <span>סיור רגלי לצד המונומנטים הגדולים של רומא מוארים על רקע הלילה: פיאצה נבונה, הפנתיאון ופיאצה ונציה וחזרה.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-route"></i>
+                        <span><a href="https://maps.app.goo.gl/bidvsB6wHV17jeCVA" target="_blank" class="nav-link">מסלול הסיור המלא בגוגל מפות</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-bed"></i>
+                        <span><strong>22:30:</strong> לילה טוב!</span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Day 3: Tuesday 15/12 -->
+    <div class="day-card theme-gold">
+        <div class="day-header">
+            <div class="day-title">
+                <i class="fas fa-train"></i> יום שלישי 15/12 - פירנצה היפה
+            </div>
+        </div>
+        <div class="day-body">
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">08:00</span>
+                        <span>יציאה מהמלון לתחנת טרמיני</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-bus"></i>
+                        <span>נסיעה של כחצי שעה בתחבורה ציבורית לתחנת הרכבת המרכזית טרמיני.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/PNrWLYmeXABea8kf9" target="_blank" class="nav-link">מיקום תחנת טרמיני</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">08:50 - 10:30</span>
+                        <span>נסיעה ברכבת לפירנצה</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-train"></i>
+                        <span>נסיעה ברכבת מהירה מתחנת טרמיני לתחנת סנטה מריה נובלה בפירנצה.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>עלות: כ-20 יורו לצד (מחיר התחלתי, יש להזמין כרטיסים מראש).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>הזמנה בטרניטליה: <a href="https://www.lefrecce.it/Channels.Website.WEB/#/search-results?handoff=true&referrer=gemini.google.com" target="_blank" class="nav-link gold-link">אתר Trenitalia</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>או באיטלו: <a href="https://biglietti.italotreno.com/en/booking/selezione-treno-andata" target="_blank" class="nav-link gold-link">אתר Italo</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">10:30 - 13:30</span>
+                        <span>סיור עצמאי בפירנצה</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-map-pin"></i>
+                        <span>ירידה בתחנת סנטה מריה נובלה: <a href="https://maps.app.goo.gl/gjH57z6B9PGJ8Mn79" target="_blank" class="nav-link">מיקום התחנה</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-walking"></i>
+                        <span>סיור רגלי עצמאי בכל הנקודות המרכזיות בעיר: פונטה וקיו, כיכר הסניורה, שוק העור, חנויות יוקרה ואומני רחוב ברחבי המרכז.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-route"></i>
+                        <span><a href="https://maps.app.goo.gl/yszRf62xwqoLtsZ17" target="_blank" class="nav-link">המסלול המלא בפירנצה</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">13:30 - 14:30</span>
+                        <span>ארוחת צהריים - באגטו (אופציונלי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-utensils"></i>
+                        <span>בלב פירנצה, מסעדת באגטו הבשרית (יש לבדוק במקום איזה מנות מהדרין).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 12:00-15:00, 18:00-23:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/XKndC5UVpRwbB9RG9" target="_blank" class="nav-link">ניווט לבאגטו פירנצה</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">15:00 - 16:00</span>
+                        <span>בית הכנסת הגדול בפירנצה</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-synagogue"></i>
+                        <span>ביקור בבית הכנסת המפואר של פירנצה.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>עלות כניסה: 9 יורו.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 10:00-16:30.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/r9KYJJqiGHN9ZpdTA" target="_blank" class="nav-link">ניווט לבית הכנסת</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">16:00 - 17:30</span>
+                        <span>תצפית מיכאלאנג'לו וגן השושנים</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-binoculars"></i>
+                        <span><strong>תצפית מיכאלאנג'לו:</strong> תצפית יפהפייה על כל פירנצה (הליכה של כ-30 דקות מבית הכנסת) – <a href="https://maps.app.goo.gl/yMnM9gpxxG1ZgQAc9" target="_blank" class="nav-link">ניווט לתצפית</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-spa"></i>
+                        <span><strong>גן השושנים (אופציונלי):</strong> גן יפה בדרך לתצפית שניתן לשלב (כניסה חופשית, פתוח 09:00-22:00) – <a href="https://maps.app.goo.gl/vBaRGvnR6ZRXumpD8" target="_blank" class="nav-link">ניווט לגן</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-bus"></i>
+                        <span>משם נסיעה של כחצי שעה בתח"צ חזרה לתחנת הרכבת.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">18:00 - 19:30</span>
+                        <span>רכבת חזרה לרומא</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-train"></i>
+                        <span>יציאה מתחנת סנטה מריה נובלה בפירנצה וירידה ברומא בתחנת טרמיני (הזמנת כרטיסים מראש).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/gjH57z6B9PGJ8Mn79" target="_blank" class="nav-link">מיקום תחנת סנטה מריה נובלה</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">20:00 - 21:30</span>
+                        <span>חזרה לגטו וארוחת ערב</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-bus"></i>
+                        <span>חזרה בתח"צ לגטו היהודי (כחצי שעה נסיעה), ארוחת ערב ולילה טוב :)</span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Day 4: Wednesday 16/12 -->
+    <div class="day-card theme-blue">
+        <div class="day-header">
+            <div class="day-title">
+                <i class="fas fa-store"></i> יום רביעי 16/12 - שווקים וסמטאות ציוריות
+            </div>
+        </div>
+        <div class="day-body">
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">08:30 - 10:00</span>
+                        <span>ארוחת בוקר ואריזות</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-suitcase"></i>
+                        <span>ארוחת בוקר, אריזות וצ'ק אאוט מהמלון (ניתן להשאיר את המזוודות לשמירה במלון).</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">10:00 - 11:30</span>
+                        <span>בית הכנסת הגדול ומוזיאון יהדות רומא</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-synagogue"></i>
+                        <span>ביקור במוזיאון יהדות רומא הממוקם בתוך בית הכנסת הגדול.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>עלות כניסה: 12 יורו.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 10:00-15:30.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/VvY96x1WHisS8Ved6" target="_blank" class="nav-link">ניווט לבית הכנסת והמוזיאון</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">12:00 - 14:00</span>
+                        <span>שוק קמפו דה פיורי</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-walking"></i>
+                        <span>הליכה של כ-10 דקות ברגל לשוק המקומי המרכזי ברומא.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span>שוק ססגוני, צבעוני, מלא טעמים וריחות.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/eSFxrhTPohEHxzor5" target="_blank" class="nav-link">ניווט לשוק קמפו דה פיורי</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">14:00 - 17:00</span>
+                        <span>טראסטוורה הציורית</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-palette"></i>
+                        <span>מהשוק יוצאים לסיור עצמאי ברחובות טראסטוורה הקסומים עם חנויות אומנות מקומית יפה.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-route"></i>
+                        <span><a href="https://maps.app.goo.gl/BuMTm6qsDmzHQDodA" target="_blank" class="nav-link">מסלול מלא בטראסטוורה</a></span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-ice-cream"></i>
+                        <span>סיום בגטו היהודי בבאגטו מילקי.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">17:00 - 18:00</span>
+                        <span>ארוחה אחרונה ואיסוף מזוודות</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-utensils"></i>
+                        <span>ארוחה אחרונה ברומא ולאחר מכן איסוף המזוודות ממלון נאמן והזמנת מונית לשדה.</span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <span class="time-badge">18:30 - 02:30</span>
+                        <span>נסיעה לשדה וטיסה חזרה לארץ</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-taxi"></i>
+                        <span><strong>18:30:</strong> יציאה לשדה התעופה (נסיעה של כחצי שעה במונית).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-plane-departure"></i>
+                        <span><strong>22:10:</strong> המראה לישראל.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-home"></i>
+                        <span><strong>02:30:</strong> נחיתה בארץ – ברוכה החוזרת!</span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Kosher Restaurants Card -->
+    <div class="day-card theme-brown">
+        <div class="day-header">
+            <div class="day-title">
+                <i class="fas fa-utensils"></i> מסעדות כשרות ברומא
+            </div>
+        </div>
+        <div class="day-body">
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-cookie-bite" style="color: var(--warm-brown);"></i>
+                        <span>העוגות השרופות (חלבי / פרווה)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-info-circle"></i>
+                        <span>חנות עוגות מסורתית מפורסמת (חלבי/פרווה).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 07:30-19:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/jDrr4aEC8JoM6v9W6" target="_blank" class="nav-link">ניווט לעוגות השרופות</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-cheese" style="color: var(--warm-brown);"></i>
+                        <span>באגטו מילקי (מהדרין חלבי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-certificate"></i>
+                        <span>כשרות מהדרין חלבי.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 11:00-23:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/ngErwRnC925m93vg6" target="_blank" class="nav-link">ניווט לבאגטו מילקי</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-pizza-slice" style="color: var(--warm-brown);"></i>
+                        <span>יוטבתה (מהדרין חלבי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-certificate"></i>
+                        <span>כשרות מהדרין חלבי.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 12:00-23:00 (סגור בצהריים בין 15:00-18:30).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/yq3MQhngrMwUAghN9" target="_blank" class="nav-link">ניווט ליוטבתה</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-wine-glass-alt" style="color: var(--warm-brown);"></i>
+                        <span>Casalino Osteria Kosher (חלבי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-info-circle"></i>
+                        <span>מסעדה חלבית – יש לבדוק במקום מה מהמנות מהדרין חלב ישראל.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 10:00-23:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/nfNhY5knqYJqQCM5A" target="_blank" class="nav-link">ניווט ל-Casalino</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-mug-hot" style="color: var(--warm-brown);"></i>
+                        <span>באגטו ביסטרו (חלבי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-info-circle"></i>
+                        <span>מאפים וקפה בבוקר, מגוון ארוחות לאורך היום (חלבי).</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 07:30-00:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/GgmZMtqyDKeJ9NuX9" target="_blank" class="nav-link">ניווט לבאגטו ביסטרו</a></span>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    <div class="summary-main">
+                        <i class="fas fa-drumstick-bite" style="color: var(--warm-brown);"></i>
+                        <span>באגטו הבשרית (בשרי)</span>
+                    </div>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </summary>
+                <div class="details-content">
+                    <div class="info-row">
+                        <i class="fas fa-info-circle"></i>
+                        <span>מסעדה בשרית – יש לוודא מראש מה מהמנות מהדרין.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <span>שעות פתיחה: 12:00-23:00.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><a href="https://maps.app.goo.gl/7d87SdDKYPcXh7GR7" target="_blank" class="nav-link">ניווט לבאגטו הבשרית</a></span>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Cost Summary Table -->
+    <div class="cost-card">
+        <div class="cost-title">
+            <i class="fas fa-calculator"></i> ריכוז עלויות אתרים וסיורים (עלות למבוגר)
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>שם אתר</th>
+                    <th>עלות ביורו (€)</th>
+                    <th>עלות בש"ח (לפי 3.55)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>פסטיבל אורות בגן הבוטני (מראש)</td>
+                    <td>20.70 €</td>
+                    <td>73.50 ₪</td>
+                </tr>
+                <tr>
+                    <td>סיור סמטאות בלב רומא</td>
+                    <td>49.00 €</td>
+                    <td>173.95 ₪</td>
+                </tr>
+                <tr>
+                    <td>קולוסיאום + הפורום הרומי</td>
+                    <td>18.00 €</td>
+                    <td>63.90 ₪</td>
+                </tr>
+                <tr>
+                    <td>סיור קולינרי כשר</td>
+                    <td>84.00 €</td>
+                    <td>298.20 ₪</td>
+                </tr>
+                <tr>
+                    <td>בית הכנסת הגדול (פירנצה)</td>
+                    <td>9.00 €</td>
+                    <td>31.95 ₪</td>
+                </tr>
+                <tr>
+                    <td>בית הכנסת ומוזיאון יהדות רומא</td>
+                    <td>12.00 €</td>
+                    <td>42.60 ₪</td>
+                </tr>
+                <tr class="total-row">
+                    <td>סה"כ אתרים וסיורים למבוגר</td>
+                    <td>192.70 €</td>
+                    <td>684.10 ₪</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note-small">
+            * הטבלה כוללת את האתרים והסיורים בתשלום. לא כולל תחבורה ציבורית (חופשי יומי 8.5€ / רכבת לפירנצה החל מ-20€ לצד), מוניות/שאטל מהשדה וארוחות.
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">כל הזכויות שמורות להדס טרכטר - יועצת טיולים בארץ ובעולם 050-5685356</div>
+        <div class="footer-sub">אין להעביר ללא אישור מפורש. העובר על כך עובר על גזל לפי דין תורה וחוקי המקום</div>
+    </footer>
+</div>
+
+</body>
+</html>
